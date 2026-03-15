@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBPAGE</title>
+</head>
+<body style="text-align: center; ">
+    <form method="POST">
+        {% csrf_token %}
+        <label for="name">name</label>
+        <input type="text" name="name" required><br><br>
+
+        <label for="email">email</label>
+        <input type="email" name="email" required><br><br>
+
+        <label for="password">password</label>
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="register" style="background-color:azure;"><br>
+
+        <p>{{ msg}}</p>
+
+        <a href="{% url 'login' %}" style="color: blanchedalmond;">if you a account ? login</a>
+    </form>
+</body>
+</html>

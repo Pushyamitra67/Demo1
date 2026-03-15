@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBPAGE</title>
+    <img src="{% static 'images/img1.jpg' %}" alt="no image">
+</head>
+<body style="background-color: beige;">
+    
+    <center>
+        <h1 style="font-size: 50px; color:dimgrey; background-color:bisque">This is a sample page</h1>
+        <form action=""method='post'>
+            {% csrf_token %}
+            <label for="user">uid</label>
+            <input type="text" name="uid"><br><br>
+            <label for="uname">name</label>
+            <input type="text" name="uname"><br><br>
+            <label for="email">email</label>
+            <input type="email" name="email"><br><br>
+            <label for="address">address</label>
+            <input type="text" name="address"><br><br>
+            <label for="phno">mobile</label>
+            <input type="number" name="mobile"><br><br>
+
+            <input type="submit" value="register"><br>
+            
+        </form>
+    </center>
+</body>
+</html>

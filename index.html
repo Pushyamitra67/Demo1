@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anime.arts4 - Digital Art Portfolio</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A5568; /* Darker gray */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B7280; /* Slightly lighter on hover */
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+    <!-- Header & Navigation --><header class="bg-gray-800 shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-indigo-400">anime.arts4</h1>
+            <nav>
+                <a href="#portfolio" class="mx-2 text-gray-300 hover:text-indigo-400 transition duration-300">Portfolio</a>
+                <a href="#suggest-idea" class="mx-2 text-gray-300 hover:text-indigo-400 transition duration-300">Suggest Idea</a>
+                <a href="#contact" class="mx-2 text-gray-300 hover:text-indigo-400 transition duration-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Welcome/About Section --><section id="welcome" class="text-center py-12 bg-gray-800 rounded-xl shadow-2xl mb-12">
+            <h2 class="text-4xl font-bold mb-4">Welcome to my Digital Studio!</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                I'm Izumi, a passionate anime artist working to bring the most intense and dynamic characters to life. Join my journey and tell me what I should draw next!
+            </p>
+        </section>
+
+        <!-- Portfolio Gallery --><section id="portfolio" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-center mb-10 text-indigo-400">My Latest Works</h2>
+            
+            <div class="portfolio-grid">
+                <!-- Art Card 1: Furina (Genshin Impact) --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://storage.googleapis.com/temp-001/a7509f7a-85d8-4f24-954f-1ffc25b39912.png" alt="Furina from Genshin Impact">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">Hydro Archon - Furina</h3>
+                        <p class="text-gray-400 text-sm">Detailed fan art of Furina, the Hydro Archon, from Genshin Impact.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 2: Ai Hoshino (Oshi no Ko) --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://storage.googleapis.com/temp-001/3c2a8f89-c454-477c-a45e-41d3c53ee6aa.png" alt="Ai Hoshino from Oshi no Ko">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">Idol's Sparkle - Ai Hoshino</h3>
+                        <p class="text-gray-400 text-sm">Vibrant fan art of Ai Hoshino from Oshi no Ko, captured mid-performance.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 3: One Piece Manga Panel (Gear 5 Nika) --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://storage.googleapis.com/temp-001/45045a55-2259-4b13-81b8-c4ef3ff3ec64.png" alt="One Piece Manga Panel - Gear 5 Nika">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">The Sun God Nika - One Piece</h3>
+                        <p class="text-gray-400 text-sm">A re-drawn manga panel featuring Luffy's iconic Gear 5 transformation.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 4: Asta (Black Clover) --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://storage.googleapis.com/temp-001/39e557b7-4c07-4e08-9588-4696ac4f7b4c.png" alt="Asta from Black Clover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">Devil Union - Asta</h3>
+                        <p class="text-gray-400 text-sm">Dynamic rendering of Asta in his Devil Union form from Black Clover.</p>
+                    </div>
+                </div>
+                
+                <!-- Art Card 5: Luffy (One Piece) --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://storage.googleapis.com/temp-001/8bf8d4a7-8947-4952-965a-0ed65089ae16.png" alt="Monkey D. Luffy from One Piece">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">Future Pirate King - Luffy</h3>
+                        <p class="text-gray-400 text-sm">Classic portrayal of Monkey D. Luffy from One Piece, ready for action.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 6: Sung Jinwoo --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://placehold.co/800x800/2D3748/A0AEC0?text=Sung+Jinwoo+%2F+Solo+Leveling" alt="Sung Jinwoo Fan Art" onerror="this.onerror=null; this.src='https://placehold.co/800x800/2D3748/A0AEC0?text=Solo+Leveling+Art'">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">Shadow Monarch</h3>
+                        <p class="text-gray-400 text-sm">A fierce ink drawing of Sung Jinwoo from Solo Leveling. **(Your Ink Art)**</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 7: Chigiri Hyoma --><div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-[1.02] hover:shadow-indigo-500/50">
+                    <img class="w-full h-80 object-cover" src="https://placehold.co/800x800/2D3748/A0AEC0?text=Chigiri+Hyoma+%2F+Blue+Lock" alt="Chigiri Hyoma Fan Art" onerror="this.onerror=null; this.src='https://placehold.co/800x800/2D3748/A0AEC0?text=Blue+Lock+Art'">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">The Speed Demon</h3>
+                        <p class="text-gray-400 text-sm">Dynamic line art of Chigiri Hyoma from Blue Lock. **(Your Line Art)**</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suggestion Box (NGL Style) --><section id="suggest-idea" class="mb-12 p-8 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold text-center mb-6 text-indigo-400">Suggest My Next Drawing Idea!</h2>
+            <p class="text-gray-400 text-center mb-6">Type a simple idea (e.g., "Goku") and use the tools below to submit a detailed concept.</p>
+            
+            <form id="suggestion-form" class="max-w-xl mx-auto space-y-4">
+                <textarea id="suggestion-text" rows="4" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:ring-indigo-500 focus:border-indigo-500 text-gray-200" placeholder="e.g., 'Draw Deku in his final costume!' or 'A relaxing scene with a character by the beach.'" required></textarea>
+                
+                <!-- New LLM Buttons --><div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                    <button type="button" id="spark-button" class="flex-1 flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.01]">
+                        ✨ Idea Spark
+                    </button>
+                    <button type="button" id="search-button" class="flex-1 flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.01]">
+                        🔍 Get Inspiration
+                    </button>
+                </div>
+
+                <!-- Original Submit Button --><button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.01]">
+                    Submit Idea Anonymously
+                </button>
+            </form>
+
+            <div id="message-container" class="text-center mt-4 h-6">
+                <!-- Status messages will appear here --></div>
+            
+            <!-- New LLM Output Area --><div id="llm-output-area" class="mt-8 p-4 bg-gray-700 border border-purple-500 rounded-xl hidden">
+                <h3 id="llm-title" class="text-xl font-bold mb-3 text-purple-400"></h3>
+                <p id="llm-content" class="text-gray-200 text-sm"></p>
+                <div id="llm-sources" class="mt-4 text-xs text-gray-400 italic"></div>
+            </div>
+        </section>
+
+        <!-- Contact/Social Media Links --><section id="contact" class="mb-12 p-8 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold text-center mb-6 text-indigo-400">Let's Connect (Direct DM)!</h2>
+            <p class="text-gray-400 text-center mb-6">For collaborations, questions, or just to chat about anime, find me on social media:</p>
+            
+            <div class="flex justify-center space-x-6">
+                <a href="https://instagram.com/anime.arts4" target="_blank" class="flex items-center space-x-2 text-gray-300 hover:text-pink-500 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
+                    <span class="font-semibold">@anime.arts4 (DM Me!)</span>
+                </a>
+                
+                <!-- Placeholder for another platform if you have one --><a href="#" target="_blank" class="flex items-center space-x-2 text-gray-300 hover:text-sky-500 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2 1.1-.9 1.8-2.2 2-3.5 1.7.5 3.4.4 4.8-.4 1.5-.9 2.1-2.4 2.1-4.1-.7.2-1.5.3-2.2.3 2-.9 3.5-3 3.5-5.6 0-1.4-.4-2.8-1.4-4C17 7.4 14.8 11 12 11c-2.4 0-4.6-.9-6.2-2.3 0 1.5.5 2.9 1.5 4-1.2-.4-2.3-1.4-2.9-2.5 0 0 0 .1 0 .2.1 1.6.8 3.1 2 4.1-.6 0-1.2-.2-1.7-.5v.1c.1 1.6 1.3 3 2.9 3.3-1.6.4-3.3.3-4.9-.1.3 1.1 1 2 2.1 2.6 1.1.6 2.3.9 3.6.9-4.2 3.3-9.7 4.5-16.1 3.5-1 0-2 0-3 0 6.6 4.3 14.7 5.7 23.3 3.3.4-.1.8-.2 1.2-.4.4-.1.7-.3 1-.5.3-.2.5-.4.7-.7.2-.3.3-.6.4-.9.1-.3.1-.6.1-.9 0-.3-.1-.6-.2-.9-.1-.3-.3-.5-.5-.7-.2-.2-.5-.4-.8-.5-.3-.1-.6-.2-.9-.2-1.3-.1-2.6-.1-3.8 0z"/></svg>
+                    <span class="font-semibold">My Twitter (Placeholder)</span>
+                </a>
+            </div>
+            <div class="text-center mt-6 text-gray-500 text-xs">
+                Your unique user ID is <span id="user-id-display" class="font-mono text-gray-400 break-all">Authenticating...</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer --><footer class="bg-gray-800 p-6 text-center text-gray-500 text-sm">
+        &copy; 2025 anime.arts4. All Art Rights Reserved.
+    </footer>
+
+    <!-- Firebase SDKs --><script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // IMPORTANT: Use the provided global configuration variables
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db;
+        let auth;
+        let userId = 'unknown';
+
+        // API Constants
+        const GEMINI_API_KEY = ""; // Canvas will provide this at runtime
+        const GEMINI_FLASH_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
+
+
+        setLogLevel('Debug'); // Enable debug logging for Firestore
+
+        // --- FIREBASE SETUP ---
+        if (firebaseConfig) {
+            // 1. Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            // 2. Authentication and User ID Setup
+            async function authenticate() {
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Firebase Auth Error:", error);
+                    // Fallback to anonymous sign-in if custom token fails
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (anonError) {
+                        console.error("Anonymous Sign-in Failed:", anonError);
+                    }
+                }
+
+                // 3. Set up Auth State Listener
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        document.getElementById('user-id-display').textContent = userId;
+                        console.log("User authenticated. UID:", userId);
+                    } else {
+                        userId = crypto.randomUUID();
+                        document.getElementById('user-id-display').textContent = userId + " (Anonymous)";
+                        console.log("No user authenticated. Using generated ID:", userId);
+                    }
+                });
+            }
+
+            authenticate();
+
+            // --- LLM BUTTONS AND ELEMENTS ---
+            const suggestionTextarea = document.getElementById('suggestion-text');
+            const sparkButton = document.getElementById('spark-button');
+            const searchButton = document.getElementById('search-button');
+            const llmOutputArea = document.getElementById('llm-output-area');
+            const llmTitle = document.getElementById('llm-title');
+            const llmContent = document.getElementById('llm-content');
+            const llmSources = document.getElementById('llm-sources');
+            
+            // --- HELPER FUNCTIONS ---
+            llmOutputArea.classList.add('hidden'); // Ensure it starts hidden
+
+            // Helper function for exponential backoff
+            async function fetchWithBackoff(url, options, retries = 3) {
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (!response.ok) {
+                            if (response.status === 429 && i < retries - 1) { // Rate limit error
+                                const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                continue;
+                            }
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response;
+                    } catch (error) {
+                        if (i === retries - 1) throw error;
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+            }
+
+
+            // --- CORE GEMINI FUNCTION: IDEA SPARK ---
+            async function generateDrawingConcept(prompt) {
+                llmTitle.textContent = "✨ Generating Concept...";
+                llmContent.textContent = "Please wait, the model is sparking creativity...";
+                llmSources.innerHTML = "";
+                llmOutputArea.classList.remove('hidden');
+
+                const systemPrompt = "You are a creative muse for an anime artist. Take the user's brief idea (character, object, or scene) and expand it into a detailed, exciting, and specific drawing prompt (pose, lighting, mood, setting) in one paragraph. Focus on dynamic action or emotional depth. Do not use markdown titles or bullet points.";
+                
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                try {
+                    const response = await fetchWithBackoff(GEMINI_FLASH_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (generatedText) {
+                        llmTitle.textContent = "✨ Your Sparked Drawing Concept:";
+                        llmContent.textContent = generatedText;
+                    } else {
+                        llmTitle.textContent = "Error";
+                        llmContent.textContent = "Could not generate a concept. Try a different prompt.";
+                    }
+
+                } catch (error) {
+                    console.error("Gemini API Error (Spark):", error);
+                    llmTitle.textContent = "Error";
+                    llmContent.textContent = "Connection error. Please try again later.";
+                }
+            }
+            
+            // --- CORE GEMINI FUNCTION: GET INSPIRATION (Search Grounding) ---
+            async function searchForInspiration(query) {
+                llmTitle.textContent = "🔍 Searching for Inspiration...";
+                llmContent.textContent = "Using Google Search to find trending poses and reference images...";
+                llmSources.innerHTML = "";
+                llmOutputArea.classList.remove('hidden');
+
+                const systemPrompt = "You are an art reference assistant. Based on the user's art idea, find relevant, up-to-date visual information (like trending poses, common colors, or official art details) and summarize it in one short paragraph to inspire the artist.";
+                
+                const userQuery = `Current popular anime poses or trends for: ${query}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    tools: [{ "google_search": {} }],
+                };
+                
+                try {
+                    const response = await fetchWithBackoff(GEMINI_FLASH_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+                    const generatedText = candidate?.content?.parts?.[0]?.text;
+                    let sources = [];
+
+                    // Extract grounding sources
+                    const groundingMetadata = candidate?.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+
+                    if (generatedText) {
+                        llmTitle.textContent = "🔍 Inspiration Found:";
+                        llmContent.textContent = generatedText;
+                        
+                        if (sources.length > 0) {
+                            llmSources.innerHTML = 'Sources: ' + sources.map((s, i) => 
+                                `<a href="${s.uri}" target="_blank" class="text-blue-400 hover:text-blue-300">${s.title.substring(0, 30)}...</a>`
+                            ).join(', ');
+                        } else {
+                            llmSources.innerHTML = "No external web sources were used for grounding.";
+                        }
+                    } else {
+                        llmTitle.textContent = "Error";
+                        llmContent.textContent = "Could not find inspiration. Try a different query.";
+                        llmSources.innerHTML = "";
+                    }
+
+                } catch (error) {
+                    console.error("Gemini API Error (Search):", error);
+                    llmTitle.textContent = "Error";
+                    llmContent.textContent = "Connection error. Please try again later.";
+                    llmSources.innerHTML = "";
+                }
+            }
+
+
+            // --- LLM Button Listeners ---
+            function checkInputAndRun(callback) {
+                const query = suggestionTextarea.value.trim();
+                if (query.length < 3) {
+                    llmOutputArea.classList.remove('hidden');
+                    llmTitle.textContent = "Input Required";
+                    llmContent.textContent = "Please type a short idea (e.g., 'Goku', 'A sad elf') into the box first!";
+                    llmSources.innerHTML = "";
+                    return;
+                }
+                callback(query);
+            }
+
+            sparkButton.addEventListener('click', () => checkInputAndRun(generateDrawingConcept));
+            searchButton.addEventListener('click', () => checkInputAndRun(searchForInspiration));
+
+
+            // 4. Original Submission Logic (Firestore)
+            const form = document.getElementById('suggestion-form');
+            const messageContainer = document.getElementById('message-container');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                messageContainer.innerHTML = `<span class="text-indigo-400">Submitting...</span>`;
+                
+                const suggestion = suggestionTextarea.value.trim();
+
+                if (!suggestion) {
+                    messageContainer.innerHTML = `<span class="text-red-400">Please enter an idea.</span>`;
+                    return;
+                }
+
+                // Path for PUBLIC data accessible by anyone, stored under your app ID
+                const publicCollectionPath = `artifacts/${appId}/public/data/suggestions`;
+
+                try {
+                    // Saves the user's final submitted text (which might be the LLM-generated spark)
+                    await addDoc(collection(db, publicCollectionPath), {
+                        text: suggestion,
+                        timestamp: new Date().toISOString(),
+                        submittedBy: userId, // Tracks the user who submitted (even if anonymous)
+                    });
+
+                    messageContainer.innerHTML = `<span class="text-green-400">Idea submitted! Thank you!</span>`;
+                    suggestionTextarea.value = ''; // Clear the textarea
+                    llmOutputArea.classList.add('hidden'); // Hide LLM output after submission
+                } catch (e) {
+                    console.error("Error adding document: ", e);
+                    messageContainer.innerHTML = `<span class="text-red-400">Error submitting idea. Check console.</span>`;
+                }
+            });
+
+        } else {
+            console.error("Firebase configuration is missing. Cannot initialize Firestore.");
+            document.getElementById('message-container').innerHTML = `<span class="text-red-400">Database not configured.</span>`;
+        }
+
+    </script>
+</body>
+</html>

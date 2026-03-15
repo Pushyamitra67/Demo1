@@ -1,0 +1,11 @@
+body{
+    background-color: bisque;
+    text-align: center;
+}
+a{
+    background-color: bisque;
+    padding: 10px;
+    margin: 10px;
+    color: aliceblue;
+    text-decoration: none;
+}

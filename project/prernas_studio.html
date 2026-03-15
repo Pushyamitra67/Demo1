@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prerna's Studio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Import custom fonts and define Tailwind config variables */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        :root {
+            --color-vanilla: #FFF8E1; /* Light Cream */
+            --color-chocolate: #4E342E; /* Deep Brown */
+            --color-flour: #F5F5F5; /* Off-White */
+            --color-berry: #a34266; /* Cherry Red */
+            --color-splash-text: #8d1c44; /* Darker Cherry */
+        }
+        
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        body {
+            background-color: var(--color-flour);
+            color: var(--color-chocolate);
+            overflow: hidden; /* Hide scrollbar during splash */
+        }
+
+        /* --- SPLASH SCREEN STYLES --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--color-flour);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .splash-text {
+            color: var(--color-splash-text);
+            font-size: 3.5rem;
+            font-weight: 800;
+            animation: bounce-in 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            opacity: 0;
+        }
+        @keyframes bounce-in {
+            0% { transform: scale(0.5) translateY(-50px); opacity: 0; }
+            50% { transform: scale(1.1) translateY(10px); opacity: 1; }
+            75% { transform: scale(0.95) translateY(-5px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        /* --- LIQUID GLASS EFFECT (Animated Background) --- */
+        .liquid-glass-bg {
+            /* Create the subtle fluid animation in the background of the body */
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .liquid-glass-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05), rgba(var(--color-berry), 0.1));
+            animation: move-fluid 30s linear infinite;
+            filter: blur(50px);
+            z-index: -1;
+        }
+        @keyframes move-fluid {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50%, 50%) rotate(360deg); }
+        }
+        
+        /* --- Rest of Styling (Remains the same) --- */
+        #chatbot-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 4rem;
+            height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: 2px solid var(--color-chocolate);
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        #chatbot-button:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 7rem;
+            right: 2rem;
+            width: 90%;
+            max-width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(78, 52, 46, 0.3);
+            border: 2px solid var(--color-chocolate);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 60;
+            transform: scale(0.8);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+        #chat-window.open {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 0.5rem 0.75rem;
+            border-radius: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-message {
+            background-color: var(--color-berry);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .bot-message {
+            background-color: var(--color-vanilla);
+            border: 1px solid var(--color-chocolate);
+            color: var(--color-chocolate);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        .action-button {
+            padding: 0.75rem 1rem;
+            margin-top: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        
+        .action-button:hover {
+             transform: translateY(-1px);
+             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #voice-mic {
+            transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        }
+        #voice-mic.active {
+            animation: pulse-mic 1s infinite;
+        }
+        @keyframes pulse-mic {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.7); }
+            70% { transform: scale(1.1) ; box-shadow: 0 0 0 10px rgba(216, 27, 96, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
+        }
+
+        .modal {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0;
+            background: rgba(78, 52, 46, 0.8); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            min-width: 300px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 5px solid var(--color-berry);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease-out;
+        }
+        .modal.open .modal-content {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body class="font-sans liquid-glass-bg">
+    
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen">
+        <h1 id="splash-title" class="font-display splash-text">Prerna's Studio</h1>
+    </div>
+
+    <!-- IMPORTANT: Load the separate logic file here -->
+    <script type="module" src="studio_logic.js"></script>
+
+    <!-- Main Application Container -->
+    <div id="main-content" class="min-h-screen p-4 md:p-8 bg-vanilla opacity-0 transition-opacity duration-500">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8 pb-4 border-b-2 border-chocolate/20">
+            <h1 class="font-display text-4xl font-extrabold tracking-tighter text-chocolate">
+                Prerna's <span class="text-berry">Studio</span>
+            </h1>
+            <div class="flex items-center space-x-4">
+                <span id="user-display" class="text-sm font-medium text-chocolate/70 hidden md:block">
+                    User: Loading...
+                </span>
+                <a href="login.html" class="bg-chocolate text-vanilla px-4 py-2 rounded-lg font-semibold hover:bg-chocolate/80 transition shadow-md">
+                    Log In
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Recipe Card -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Recipe Display Card -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border-4 border-chocolate/10">
+                    <h2 id="recipe-title" class="font-display text-3xl font-bold mb-4 text-chocolate">Classic Sourdough Loaf</h2>
+                    <img src="https://placehold.co/800x400/FFF8E1/4E342E?text=Artisanal+Sourdough" 
+                         alt="Image of a Classic Sourdough Loaf" 
+                         class="w-full h-auto rounded-xl object-cover mb-6 border-2 border-chocolate/30">
+
+                    <p class="mb-6 text-chocolate/70 italic">A simple, yet deeply satisfying bread that forms the foundation of all good baking. Perfect for beginners and experts alike.</p>
+                    
+                    <!-- Recipe Actions (Gemini API calls) -->
+                    <div class="flex flex-wrap gap-4 mb-8 border-t border-b py-4 border-chocolate/10">
+                        <!-- These functions are defined in studio_logic.js -->
+                        <button onclick="transformRecipe()" 
+                                class="action-button bg-berry text-white flex items-center shadow-md">
+                            <i class="fas fa-magic mr-2"></i> ✨ Recipe Transformer
+                        </button>
+                        <button onclick="suggestPairings()" 
+                                class="action-button bg-chocolate text-vanilla flex items-center shadow-md">
+                            <i class="fas fa-wine-glass-alt mr-2"></i> ✨ Suggest Pairings
+                        </button>
+                    </div>
+
+                    <!-- Ingredients -->
+                    <h3 class="font-display text-2xl font-semibold border-b pb-2 mb-4">Ingredients</h3>
+                    <ul class="list-disc ml-6 text-lg space-y-2">
+                        <li>50g active sourdough starter</li>
+                        <li>350g water (warm, around 90°F)</li>
+                        <li>500g bread flour</li>
+                        <li>10g fine sea salt</li>
+                    </ul>
+
+                    <!-- Steps -->
+                    <h3 class="font-display text-2xl font-semibold border-b pb-2 mt-8 mb-4">Steps</h3>
+                    <ol id="recipe-steps" class="list-decimal ml-6 text-lg space-y-4">
+                        <li>**Mix:** In a large bowl, combine the starter and water. Add the flour and mix until no dry spots remain. Let rest for 30 minutes (autolyse).</li>
+                        <li>**Salt:** Add the salt and mix thoroughly for 2-3 minutes until the dough tightens.</li>
+                        <li>**Bulk Fermentation:** Over the next 3-4 hours, perform a series of 4 sets of 'stretch and folds' every 30 minutes.</li>
+                        <li>**Shape:** Gently pre-shape the dough into a loose round and rest for 20 minutes. Then, perform the final shaping into a tight boule or batard.</li>
+                        <li>**Cold Proof:** Place the dough in a banneton basket and proof in the refrigerator for 12-16 hours.</li>
+                        <li>**Bake:** Preheat your oven with a Dutch oven inside to 500°F (260°C). Drop the dough into the Dutch oven, score it, cover, and bake for 20 minutes.</li>
+                        <li>**Finish:** Remove the lid, reduce the temperature to 450°F (230°C), and bake uncovered for another 20-25 minutes until the crust is deep golden brown.</li>
+                        <li>**Cool:** Cool completely on a wire rack for at least 2 hours before slicing.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Right Column: Info & Resources -->
+            <div class="lg:col-span-1 space-y-8">
+                
+                <!-- General Info Box -->
+                <div class="bg-vanilla p-6 rounded-2xl shadow-lg border-2 border-berry/50">
+                    <h3 class="font-display text-xl font-semibold mb-3">Prep & Bake Time</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-clock mr-2 text-berry"></i> **Prep:** 4.5 hours (active)</li>
+                        <li><i class="fas fa-thermometer-half mr-2 text-berry"></i> **Proof:** 12-16 hours (cold)</li>
+                        <li><i class="fas fa-fire mr-2 text-berry"></i> **Bake:** 45 minutes</li>
+                    </ul>
+                </div>
+
+                <!-- LLM Output Display (Pairings) -->
+                <div id="pairings-output" class="hidden bg-vanilla p-6 rounded-2xl shadow-lg border-2 border-berry/50">
+                    <h3 class="font-display text-xl font-semibold mb-3 flex items-center text-berry">
+                        <i class="fas fa-utensils mr-2"></i> Suggested Pairings
+                    </h3>
+                    <div id="pairings-content" class="text-sm space-y-3">
+                        <!-- Pairings content generated by LLM will be inserted here -->
+                        <p class="text-chocolate/70">Click 'Suggest Pairings' to get recommendations!</p>
+                    </div>
+                </div>
+
+                <!-- LLM Output Display (Transformer) -->
+                <div id="transformer-output" class="hidden bg-vanilla p-6 rounded-2xl shadow-lg border-2 border-berry/50">
+                    <h3 class="font-display text-xl font-semibold mb-3 flex items-center text-berry">
+                        <i class="fas fa-seedling mr-2"></i> Creative Recipe Variations
+                    </h3>
+                    <div id="transformer-content" class="text-sm space-y-3">
+                        <!-- Transformer content generated by LLM will be inserted here -->
+                        <p class="text-chocolate/70">Click 'Recipe Transformer' to brainstorm!</p>
+                    </div>
+                </div>
+
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Chatbot Toggle Button -->
+    <div id="chatbot-button" title="Talk to Prerna's Assistant">
+        <i class="fas fa-comment-dots text-2xl text-chocolate"></i>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div id="chat-window">
+        <!-- Chat Header -->
+        <div class="bg-chocolate text-vanilla p-4 flex justify-between items-center rounded-t-xl">
+            <h3 class="font-semibold">Prerna's Assistant</h3>
+            <button id="chat-close-button" class="text-xl hover:text-berry transition">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 flex flex-col">
+            <div class="bot-message chat-message text-sm">
+                Welcome! I'm here to guide you through the **Classic Sourdough Loaf**. Just ask me what to do next or if you need to double-check an ingredient!
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-4 border-t border-chocolate/20 flex items-center">
+            <input type="text" id="chat-input" placeholder="Ask about the recipe..." 
+                   class="flex-grow p-2 border-2 border-chocolate/30 rounded-l-lg focus:outline-none focus:border-berry text-sm">
+            
+            <button id="voice-mic" onclick="startVoiceRecognition()" 
+                    class="bg-berry text-white p-2.5 rounded-r-lg hover:bg-berry/80 transition ml-[-2px]" 
+                    title="Voice Input">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button onclick="sendChatMessage()" 
+                    class="bg-chocolate text-vanilla p-2.5 rounded-r-lg hover:bg-chocolate/80 transition ml-2" 
+                    title="Send Message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Custom Modal for LLM Outputs (Transformer/Pairings) -->
+    <div id="llm-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title" class="font-display text-3xl font-bold mb-4 border-b pb-2 text-berry"></h2>
+            <div id="modal-body" class="text-chocolate space-y-4">
+                <!-- Content will be inserted here -->
+            </div>
+            <button onclick="closeModal()" class="action-button bg-berry text-white mt-6 w-full shadow-md">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- SPLASH SCREEN LOGIC ---
+        
+        const SPLASH_DURATION = 2000; // 2.0 seconds, slightly longer than the bounce animation
+        
+        window.onload = function() {
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            setTimeout(() => {
+                // 1. Fade out splash screen
+                splashScreen.style.opacity = '0';
+                
+                // 2. Fade in main content
+                mainContent.style.opacity = '1';
+
+                // 3. Remove splash screen and restore body scroll after fade
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    document.body.style.overflow = 'auto'; 
+                    // Call the logic initialization function now that the DOM is visible
+                    if (typeof initAppLogic === 'function') {
+                        initAppLogic();
+                    }
+                }, 500); // Wait for opacity transition to finish (0.5s)
+            }, SPLASH_DURATION);
+        };
+    </script>
+</body>
+</html>

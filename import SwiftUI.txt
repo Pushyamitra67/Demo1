@@ -1,0 +1,150 @@
+import SwiftUI
+
+// The main view demonstrating the liquid navbar in a scrollable list
+struct ContentView: View {
+    var body: some View {
+        NavigationView {
+            LiquidNavbarScrollView {
+                // Your main content goes here
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(1...50, id: \.self) { index in
+                        HStack(spacing: 15) {
+                            Image(systemName: "\(index).circle.fill")
+                                .font(.title)
+                                .foregroundColor(.teal)
+                            
+                            VStack(alignment: .leading) {
+                                Text("List Item \(index)")
+                                    .fontWeight(.semibold)
+                                Text("This is some descriptive subtitle text.")
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 8)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("Living Glass")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .navigationViewStyle(.stack) // Use stack style for a more standard appearance
+    }
+}
+
+// The custom ScrollView that contains the liquid navbar logic
+struct LiquidNavbarScrollView<Content: View>: View {
+    @ViewBuilder let content: Content
+    
+    // State to track scroll offset
+    @State private var scrollOffset: CGFloat = 0
+    
+    // State for the ripple effect on tap
+    @State private var rippleScale: CGFloat = 0
+    @State private var rippleOpacity: Double = 1
+    
+    private let coordinateSpaceName = "liquidScrollView"
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            // Background geometry reader to capture scroll offset
+            ScrollView {
+                GeometryReader { geo in
+                    Color.clear.preference(key: ScrollOffsetPreferenceKey.self, value: geo.frame(in: .named(coordinateSpaceName)).minY)
+                }
+                .frame(height: 0)
+                
+                content
+                    .padding(.top, 80) // Push content down to not be hidden by the custom navbar
+            }
+            .coordinateSpace(name: coordinateSpaceName)
+            .onPreferenceChange(ScrollOffsetPreferenceKey.self) { value in
+                self.scrollOffset = value
+            }
+            
+            // The Liquid Navigation Bar itself
+            createLiquidNavbar()
+        }
+        .ignoresSafeArea(edges: .top)
+    }
+    
+    @ViewBuilder
+    private func createLiquidNavbar() -> some View {
+        let stretchHeight = max(0, scrollOffset)
+        let barHeight = 60 + stretchHeight
+        
+        ZStack {
+            // The glass material background
+            Rectangle()
+                .fill(.clear)
+                .background(.ultraThinMaterial)
+                .frame(height: barHeight)
+                .shadow(color: .black.opacity(0.1), radius: 5, y: 5)
+
+            // Content of the navbar (Title and Buttons)
+            HStack {
+                // A simple back button example
+                Button(action: {}) {
+                    Image(systemName: "arrow.left")
+                        .font(.title2)
+                }
+                
+                Spacer()
+                
+                Text("Living Glass")
+                    .font(.headline)
+                    .fontWeight(.bold)
+                    // The text stretches vertically with the bar
+                    .scaleEffect(y: 1 + stretchHeight / 200, anchor: .center)
+                
+                Spacer()
+                
+                // Button that creates a ripple on tap
+                Button(action: triggerRipple) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.title2)
+                }
+                .overlay(
+                    Circle()
+                        .fill(Color.white.opacity(0.5))
+                        .scaleEffect(rippleScale)
+                        .opacity(rippleOpacity)
+                        .allowsHitTesting(false)
+                )
+            }
+            .foregroundColor(.primary)
+            .padding(.horizontal)
+            .padding(.top, 40) // Adjust for status bar area
+            .frame(height: barHeight, alignment: .top)
+            .clipped() // Prevents content from spilling out during stretch
+        }
+        .frame(height: barHeight, alignment: .top)
+        .ignoresSafeArea(edges: .top)
+        .animation(.spring(response: 0.4, dampingFraction: 0.6), value: stretchHeight)
+    }
+    
+    private func triggerRipple() {
+        // Reset state before animation
+        rippleScale = 0
+        rippleOpacity = 1
+        
+        // Trigger animation
+        withAnimation(.easeOut(duration: 0.6)) {
+            rippleScale = 2.5
+            rippleOpacity = 0
+        }
+    }
+}
+
+// PreferenceKey to read the scroll offset from the GeometryReader
+struct ScrollOffsetPreferenceKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+#Preview {
+    ContentView()
+}

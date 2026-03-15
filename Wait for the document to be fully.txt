@@ -1,0 +1,48 @@
+// Wait for the document to be fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Splash Screen Logic ---
+    const overlay = document.getElementById('overlay');
+    if (overlay) {
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+        }, 2500);
+    }
+
+    // --- Login Modal Logic ---
+    const getStartedBtn = document.getElementById('getStartedBtn');
+    const loginModal = document.getElementById('loginModal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Function to show the modal
+    const showModal = () => {
+        loginModal.classList.add('visible');
+    };
+
+    // Function to hide the modal
+    const hideModal = () => {
+        loginModal.classList.remove('visible');
+    };
+
+    // Show modal when "Get Started" is clicked
+    if (getStartedBtn) {
+        getStartedBtn.addEventListener('click', (event) => {
+            event.preventDefault(); // Stop link from navigating
+            showModal();
+        });
+    }
+
+    // Hide modal when the close 'X' button is clicked
+    if (closeBtn) {
+        closeBtn.addEventListener('click', hideModal);
+    }
+    
+    // Hide modal when clicking on the background/backdrop
+    if (loginModal) {
+        loginModal.addEventListener('click', (event) => {
+            if (event.target === loginModal) {
+                hideModal();
+            }
+        });
+    }
+});
